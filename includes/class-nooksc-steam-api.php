@@ -348,21 +348,24 @@ class NookSC_Steam_API {
 			return array();
 		}
 
+		// Pad search boundaries by 1 day to account for Steam Search's Pacific timezone labels vs UTC timestamps.
+		$search_start = $month_start - DAY_IN_SECONDS;
+		$search_end   = $month_end + DAY_IN_SECONDS;
+
 		$start_offset = 0;
-		$first_ts     = $probe['first_ts'];
 		$last_ts      = $probe['last_ts'];
 
 		// Determine if we need to binary-search past offset 0.
 		$need_search = $is_asc
-			? ( $last_ts > 0 && $last_ts < $month_start )
-			: ( $last_ts > 0 && $last_ts > $month_end );
+			? ( $last_ts > 0 && $last_ts < $search_start )
+			: ( $last_ts > 0 && $last_ts > $search_end );
 
 		if ( $need_search ) {
 			$lo   = 0;
-			$hi   = min( $total, $is_asc ? 15000 : 40000 );
+			$hi   = $total;
 			$best = 0;
 
-			for ( $step = 0; $step < 9 && $lo <= $hi; $step++ ) {
+			for ( $step = 0; $step < 12 && $lo <= $hi; $step++ ) {
 				$mid = (int) floor( ( $lo + $hi ) / 2 );
 				$mid = (int) ( floor( $mid / 50 ) * 50 );
 
@@ -376,18 +379,18 @@ class NookSC_Steam_API {
 				$p_last  = $page['last_ts'];
 
 				if ( $is_asc ) {
-					if ( 0 === $p_first || $p_first > $month_end ) {
+					if ( 0 === $p_first || $p_first > $search_end ) {
 						$hi = max( 0, $mid - 50 );
-					} elseif ( $p_last > 0 && $p_last < $month_start ) {
+					} elseif ( $p_last > 0 && $p_last < $search_start ) {
 						$lo   = $mid + 50;
 						$best = $lo;
 					} else {
 						$best = $mid;
 						$hi   = max( 0, $mid - 50 );
 					}
-				} elseif ( 0 === $p_first || $p_first < $month_start ) {
+				} elseif ( 0 === $p_first || $p_first < $search_start ) {
 					$hi = max( 0, $mid - 50 );
-				} elseif ( $p_last > 0 && $p_last > $month_end ) {
+				} elseif ( $p_last > 0 && $p_last > $search_end ) {
 					$lo   = $mid + 50;
 					$best = $lo;
 				} else {
@@ -400,7 +403,7 @@ class NookSC_Steam_API {
 		}
 
 		$collected = array();
-		$max_pages = 3;
+		$max_pages = max( 3, min( 6, (int) ceil( $limit / 50 ) ) );
 
 		for ( $p = 0; $p < $max_pages; $p++ ) {
 			$offset = $start_offset + ( $p * 50 );
@@ -422,10 +425,10 @@ class NookSC_Steam_API {
 				break;
 			}
 
-			if ( $is_asc && $page['last_ts'] > $month_end ) {
+			if ( $is_asc && $page['last_ts'] > $search_end ) {
 				break;
 			}
-			if ( ! $is_asc && $page['last_ts'] > 0 && $page['last_ts'] < $month_start ) {
+			if ( ! $is_asc && $page['last_ts'] > 0 && $page['last_ts'] < $search_start ) {
 				break;
 			}
 		}
