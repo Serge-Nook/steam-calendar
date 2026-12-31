@@ -126,14 +126,15 @@ class NookSC_REST {
 	}
 
 	/**
-	 * Applies a lightweight per-IP rate limit (20 requests / minute) for anonymous callers.
+	 * Applies a lightweight per-IP fixed-window rate limit (20 requests / minute) for anonymous callers.
 	 *
 	 * @return true|WP_Error
 	 */
 	private function check_rate_limit() {
-		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
-		$key   = 'nooksc_rl_' . md5( $ip );
-		$count = (int) get_transient( $key );
+		$ip     = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$bucket = (int) floor( time() / MINUTE_IN_SECONDS );
+		$key    = 'nooksc_rl_' . md5( $ip ) . '_' . $bucket;
+		$count  = (int) get_transient( $key );
 
 		if ( $count >= 20 ) {
 			return new WP_Error(
@@ -143,7 +144,7 @@ class NookSC_REST {
 			);
 		}
 
-		set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
+		set_transient( $key, $count + 1, MINUTE_IN_SECONDS + 5 );
 		return true;
 	}
 }
