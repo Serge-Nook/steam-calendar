@@ -1,0 +1,208 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Steam Calendar 0.1.0\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Steam Calendar"
+msgstr "Календарь игр Steam"
+
+msgid "Steam API returned HTTP %d."
+msgstr "Steam API вернул ошибку HTTP %d."
+
+msgid "Failed to parse response from Steam API."
+msgstr "Не удалось разобрать ответ Steam API."
+
+msgid "January"
+msgstr "Январь"
+
+msgid "February"
+msgstr "Февраль"
+
+msgid "March"
+msgstr "Март"
+
+msgid "April"
+msgstr "Апрель"
+
+msgid "May"
+msgstr "Май"
+
+msgid "June"
+msgstr "Июнь"
+
+msgid "July"
+msgstr "Июль"
+
+msgid "August"
+msgstr "Август"
+
+msgid "September"
+msgstr "Сентябрь"
+
+msgid "October"
+msgstr "Октябрь"
+
+msgid "November"
+msgstr "Ноябрь"
+
+msgid "December"
+msgstr "Декабрь"
+
+msgid "Mon"
+msgstr "Пн"
+
+msgid "Tue"
+msgstr "Вт"
+
+msgid "Wed"
+msgstr "Ср"
+
+msgid "Thu"
+msgstr "Чт"
+
+msgid "Fri"
+msgstr "Пт"
+
+msgid "Sat"
+msgstr "Сб"
+
+msgid "Sun"
+msgstr "Вс"
+
+msgid "Previous month"
+msgstr "Предыдущий месяц"
+
+msgid "Next month"
+msgstr "Следующий месяц"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Loading Steam releases..."
+msgstr "Загрузка релизов Steam..."
+
+msgid "Could not load Steam data."
+msgstr "Не удалось загрузить данные Steam."
+
+msgid "Retry"
+msgstr "Повторить"
+
+msgid "No releases found for this month with the selected filters."
+msgstr "В этом месяце нет релизов по выбранным фильтрам."
+
+msgid "+%d more"
+msgstr "+%d ещё"
+
+msgid "Open on Steam"
+msgstr "Открыть в Steam"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Free"
+msgstr "Бесплатно"
+
+msgid "Releases: %d"
+msgstr "Релизов: %d"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+msgid "Gamepad"
+msgstr "Геймпад"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Steam Deck: Verified"
+msgstr "Steam Deck: Проверена"
+
+msgid "Steam Deck: Playable"
+msgstr "Steam Deck: Можно играть"
+
+msgid "Steam Deck: Unsupported"
+msgstr "Steam Deck: Не поддерживается"
+
+msgid "Steam Deck: Unknown"
+msgstr "Steam Deck: Неизвестно"
+
+msgid "Full controller support"
+msgstr "Полная поддержка геймпада"
+
+msgid "Partial controller support"
+msgstr "Частичная поддержка геймпада"
+
+msgid "No controller support listed"
+msgstr "Поддержка геймпада не указана"
+
+msgid "Russian: interface, subtitles & full audio"
+msgstr "Русский: интерфейс, субтитры и озвучка"
+
+msgid "Russian: interface / subtitles"
+msgstr "Русский: интерфейс / субтитры"
+
+msgid "Russian language not listed"
+msgstr "Русский язык не указан"
+
+msgid "Legend:"
+msgstr "Обозначения:"
+
+msgid "Please enable JavaScript to view the Steam release calendar."
+msgstr "Включите JavaScript для отображения календаря релизов Steam."
+
+msgid "Permission denied."
+msgstr "Доступ запрещён."
+
+msgid "Steam API cache cleared."
+msgstr "Кэш Steam API очищен."
+
+msgid "Insert the calendar on any page or post using the shortcode:"
+msgstr "Вставьте календарь на любую страницу или запись с помощью шорткода:"
+
+msgid "Release source"
+msgstr "Источник релизов"
+
+msgid "Popular releases (recommended)"
+msgstr "Популярные релизы (рекомендуется)"
+
+msgid "All releases chronologically"
+msgstr "Все релизы по дате"
+
+msgid "Popular mode prioritizes anticipated and trending Steam releases; future months automatically supplement chronologically."
+msgstr "Режим «Популярные» показывает самые ожидаемые релизы; для дальних месяцев список дополняется хронологически."
+
+msgid "Visible games per day cell"
+msgstr "Видимых игр в ячейке дня"
+
+msgid "Additional games on the same day are accessible via the \"+N more\" modal."
+msgstr "Остальные игры за этот день открываются по кнопке «+N ещё»."
+
+msgid "Max games per month"
+msgstr "Максимум игр за месяц"
+
+msgid "Cache lifetime (minutes)"
+msgstr "Время кэширования (минут)"
+
+msgid "Steam Store language"
+msgstr "Язык магазина Steam"
+
+msgid "Steam Store region"
+msgstr "Регион магазина Steam"
+
+msgid "Cache"
+msgstr "Кэш"
+
+msgid "Clear Steam API cache"
+msgstr "Очистить кэш Steam API"
+
+msgid "About"
+msgstr "О плагине"
+
+msgid "Steam Calendar v%1$s — Author: %2$s (%3$s)"
+msgstr "Календарь игр Steam v%1$s — Автор: %2$s (%3$s)"

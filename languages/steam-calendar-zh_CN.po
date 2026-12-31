@@ -1,0 +1,208 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Steam Calendar 0.1.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Steam Calendar"
+msgstr "Steam 游戏日历"
+
+msgid "Steam API returned HTTP %d."
+msgstr "Steam API 返回 HTTP %d。"
+
+msgid "Failed to parse response from Steam API."
+msgstr "无法解析 Steam API 响应。"
+
+msgid "January"
+msgstr "一月"
+
+msgid "February"
+msgstr "二月"
+
+msgid "March"
+msgstr "三月"
+
+msgid "April"
+msgstr "四月"
+
+msgid "May"
+msgstr "五月"
+
+msgid "June"
+msgstr "六月"
+
+msgid "July"
+msgstr "七月"
+
+msgid "August"
+msgstr "八月"
+
+msgid "September"
+msgstr "九月"
+
+msgid "October"
+msgstr "十月"
+
+msgid "November"
+msgstr "十一月"
+
+msgid "December"
+msgstr "十二月"
+
+msgid "Mon"
+msgstr "周一"
+
+msgid "Tue"
+msgstr "周二"
+
+msgid "Wed"
+msgstr "周三"
+
+msgid "Thu"
+msgstr "周四"
+
+msgid "Fri"
+msgstr "周五"
+
+msgid "Sat"
+msgstr "周六"
+
+msgid "Sun"
+msgstr "周日"
+
+msgid "Previous month"
+msgstr "上个月"
+
+msgid "Next month"
+msgstr "下个月"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Loading Steam releases..."
+msgstr "正在加载 Steam 发行日历..."
+
+msgid "Could not load Steam data."
+msgstr "无法加载 Steam 数据。"
+
+msgid "Retry"
+msgstr "重试"
+
+msgid "No releases found for this month with the selected filters."
+msgstr "所选筛选条件下本月暂无发行游戏。"
+
+msgid "+%d more"
+msgstr "还有 +%d 款"
+
+msgid "Open on Steam"
+msgstr "在 Steam 中打开"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Free"
+msgstr "免费"
+
+msgid "Releases: %d"
+msgstr "发行数：%d"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+msgid "Gamepad"
+msgstr "手柄"
+
+msgid "Russian"
+msgstr "俄语"
+
+msgid "Steam Deck: Verified"
+msgstr "Steam Deck：已验证"
+
+msgid "Steam Deck: Playable"
+msgstr "Steam Deck：可玩"
+
+msgid "Steam Deck: Unsupported"
+msgstr "Steam Deck：不支持"
+
+msgid "Steam Deck: Unknown"
+msgstr "Steam Deck：未知"
+
+msgid "Full controller support"
+msgstr "完全支持控制器"
+
+msgid "Partial controller support"
+msgstr "部分支持控制器"
+
+msgid "No controller support listed"
+msgstr "未标注控制器支持"
+
+msgid "Russian: interface, subtitles & full audio"
+msgstr "俄语：界面、字幕与完全音频"
+
+msgid "Russian: interface / subtitles"
+msgstr "俄语：界面 / 字幕"
+
+msgid "Russian language not listed"
+msgstr "未标注俄语支持"
+
+msgid "Legend:"
+msgstr "图例："
+
+msgid "Please enable JavaScript to view the Steam release calendar."
+msgstr "请启用 JavaScript 以查看 Steam 发行日历。"
+
+msgid "Permission denied."
+msgstr "无权限。"
+
+msgid "Steam API cache cleared."
+msgstr "Steam API 缓存已清除。"
+
+msgid "Insert the calendar on any page or post using the shortcode:"
+msgstr "使用短代码将日历插入任意页面或文章："
+
+msgid "Release source"
+msgstr "发行来源"
+
+msgid "Popular releases (recommended)"
+msgstr "热门发行（推荐）"
+
+msgid "All releases chronologically"
+msgstr "按日期显示全部发行"
+
+msgid "Popular mode prioritizes anticipated and trending Steam releases; future months automatically supplement chronologically."
+msgstr "热门模式优先显示受期待的 Steam 发行；远期月份会自动按时间顺序补充。"
+
+msgid "Visible games per day cell"
+msgstr "每日单元格显示游戏数"
+
+msgid "Additional games on the same day are accessible via the \"+N more\" modal."
+msgstr "当天的其余游戏可通过“+N 款”弹窗查看。"
+
+msgid "Max games per month"
+msgstr "每月最多游戏数"
+
+msgid "Cache lifetime (minutes)"
+msgstr "缓存有效期（分钟）"
+
+msgid "Steam Store language"
+msgstr "Steam 商店语言"
+
+msgid "Steam Store region"
+msgstr "Steam 商店地区"
+
+msgid "Cache"
+msgstr "缓存"
+
+msgid "Clear Steam API cache"
+msgstr "清除 Steam API 缓存"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Steam Calendar v%1$s — Author: %2$s (%3$s)"
+msgstr "Steam 游戏日历 v%1$s — 作者：%2$s（%3$s）"
