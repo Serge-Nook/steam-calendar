@@ -1,6 +1,7 @@
 /* Steam Calendar — WordPress Plugin Styles */
 
-.nooksc-calendar {
+.nooksc-calendar,
+.nooksc-modal-backdrop {
 	--nooksc-bg: #1b2838;
 	--nooksc-surface: #16202d;
 	--nooksc-cell: #1f2e40;
@@ -19,18 +20,24 @@
 
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
 	color: var(--nooksc-text);
+	line-height: 1.4;
+}
+
+.nooksc-calendar {
 	background: var(--nooksc-bg);
 	border: 1px solid var(--nooksc-border);
 	border-radius: 12px;
 	padding: 16px;
 	box-sizing: border-box;
 	width: 100%;
-	line-height: 1.4;
 }
 
 .nooksc-calendar *,
 .nooksc-calendar *::before,
-.nooksc-calendar *::after {
+.nooksc-calendar *::after,
+.nooksc-modal-backdrop *,
+.nooksc-modal-backdrop *::before,
+.nooksc-modal-backdrop *::after {
 	box-sizing: border-box;
 }
 
