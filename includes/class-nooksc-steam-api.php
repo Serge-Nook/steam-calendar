@@ -91,122 +91,137 @@ class NookSC_Steam_API {
 			}
 		}
 
-		$month_start = gmmktime( 0, 0, 0, $month, 1, $year );
-		$days_in_mon = (int) gmdate( 't', $month_start );
-		$month_end   = gmmktime( 23, 59, 59, $month, $days_in_mon, $year );
-
-		$now_year  = (int) gmdate( 'Y' );
-		$now_month = (int) gmdate( 'n' );
-		$now_ym    = ( $now_year * 12 ) + $now_month;
-		$target_ym = ( $year * 12 ) + $month;
-
-		$appids = $this->collect_candidate_appids(
-			$month_start,
-			$month_end,
-			$target_ym,
-			$now_ym,
-			$source_mode,
-			$max_games
-		);
-
-		if ( is_wp_error( $appids ) ) {
-			return $appids;
+		$lock_key = 'nooksc_lock_' . md5( $cache_key );
+		if ( ! $force_refresh && get_transient( $lock_key ) ) {
+			return new WP_Error(
+				'nooksc_busy',
+				__( 'Steam calendar data is currently refreshing. Please retry in a few seconds.', 'steam-calendar' ),
+				array( 'status' => 503 )
+			);
 		}
 
-		$games = array();
-		if ( ! empty( $appids ) ) {
-			$raw_items = $this->fetch_browse_items( $appids, $store_lang, $country_code );
-			if ( is_wp_error( $raw_items ) ) {
-				return $raw_items;
-			}
+		set_transient( $lock_key, 1, 30 );
 
-			foreach ( $raw_items as $item ) {
-				$normalized = $this->normalize_item( $item, $month_start, $month_end );
-				if ( null !== $normalized ) {
-					$games[ $normalized['appid'] ] = $normalized;
-				}
-			}
-		}
+		try {
+			$month_start = gmmktime( 0, 0, 0, $month, 1, $year );
+			$days_in_mon = (int) gmdate( 't', $month_start );
+			$month_end   = gmmktime( 23, 59, 59, $month, $days_in_mon, $year );
 
-		// Fallback: if popular mode yielded very few games for this month, supplement chronologically.
-		if ( 'popular' === $source_mode && count( $games ) < 12 ) {
-			$extra_ids = $this->collect_chronological_appids(
+			$now_year  = (int) gmdate( 'Y' );
+			$now_month = (int) gmdate( 'n' );
+			$now_ym    = ( $now_year * 12 ) + $now_month;
+			$target_ym = ( $year * 12 ) + $month;
+
+			$appids = $this->collect_candidate_appids(
 				$month_start,
 				$month_end,
-				$target_ym >= $now_ym ? 'comingsoon' : 'released',
-				150
+				$target_ym,
+				$now_ym,
+				$source_mode,
+				$max_games
 			);
-			if ( ! is_wp_error( $extra_ids ) && ! empty( $extra_ids ) ) {
-				$missing = array_values( array_diff( $extra_ids, $appids ) );
-				if ( ! empty( $missing ) ) {
-					$extra_items = $this->fetch_browse_items( array_slice( $missing, 0, 150 ), $store_lang, $country_code );
-					if ( ! is_wp_error( $extra_items ) ) {
-						foreach ( $extra_items as $item ) {
-							$normalized = $this->normalize_item( $item, $month_start, $month_end );
-							if ( null !== $normalized && ! isset( $games[ $normalized['appid'] ] ) ) {
-								$games[ $normalized['appid'] ] = $normalized;
+
+			if ( is_wp_error( $appids ) ) {
+				return $appids;
+			}
+
+			$games = array();
+			if ( ! empty( $appids ) ) {
+				$raw_items = $this->fetch_browse_items( $appids, $store_lang, $country_code );
+				if ( is_wp_error( $raw_items ) ) {
+					return $raw_items;
+				}
+
+				foreach ( $raw_items as $item ) {
+					$normalized = $this->normalize_item( $item, $month_start, $month_end );
+					if ( null !== $normalized ) {
+						$games[ $normalized['appid'] ] = $normalized;
+					}
+				}
+			}
+
+			// Fallback: if popular mode yielded very few games for this month, supplement chronologically.
+			if ( 'popular' === $source_mode && count( $games ) < 12 ) {
+				$extra_ids = $this->collect_chronological_appids(
+					$month_start,
+					$month_end,
+					$target_ym >= $now_ym ? 'comingsoon' : 'released',
+					150
+				);
+				if ( ! is_wp_error( $extra_ids ) && ! empty( $extra_ids ) ) {
+					$missing = array_values( array_diff( $extra_ids, $appids ) );
+					if ( ! empty( $missing ) ) {
+						$extra_items = $this->fetch_browse_items( array_slice( $missing, 0, 150 ), $store_lang, $country_code );
+						if ( ! is_wp_error( $extra_items ) ) {
+							foreach ( $extra_items as $item ) {
+								$normalized = $this->normalize_item( $item, $month_start, $month_end );
+								if ( null !== $normalized && ! isset( $games[ $normalized['appid'] ] ) ) {
+									$games[ $normalized['appid'] ] = $normalized;
+								}
 							}
 						}
 					}
 				}
 			}
+
+			$games_list = array_slice( array_values( $games ), 0, $max_games );
+
+			$by_day  = array();
+			$summary = array(
+				'total_games'       => count( $games_list ),
+				'deck_verified'     => 0,
+				'deck_playable'     => 0,
+				'deck_unsupported'  => 0,
+				'deck_unknown'      => 0,
+				'gamepad_supported' => 0,
+				'russian_supported' => 0,
+			);
+
+			foreach ( $games_list as $game ) {
+				$day = $game['release_date'];
+				if ( ! isset( $by_day[ $day ] ) ) {
+					$by_day[ $day ] = array();
+				}
+				$by_day[ $day ][] = $game;
+
+				if ( 'verified' === $game['steam_deck'] ) {
+					++$summary['deck_verified'];
+				} elseif ( 'playable' === $game['steam_deck'] ) {
+					++$summary['deck_playable'];
+				} elseif ( 'unsupported' === $game['steam_deck'] ) {
+					++$summary['deck_unsupported'];
+				} else {
+					++$summary['deck_unknown'];
+				}
+
+				if ( 'none' !== $game['gamepad'] ) {
+					++$summary['gamepad_supported'];
+				}
+
+				if ( 'none' !== $game['russian'] ) {
+					++$summary['russian_supported'];
+				}
+			}
+
+			ksort( $by_day );
+
+			$result = array(
+				'year'         => $year,
+				'month'        => $month,
+				'days_in_mon'  => $days_in_mon,
+				'source_mode'  => $source_mode,
+				'generated_at' => gmdate( 'c' ),
+				'cached'       => false,
+				'summary'      => $summary,
+				'days'         => (object) $by_day,
+			);
+
+			set_transient( $cache_key, $result, $cache_ttl * MINUTE_IN_SECONDS );
+
+			return $result;
+		} finally {
+			delete_transient( $lock_key );
 		}
-
-		$games_list = array_slice( array_values( $games ), 0, $max_games );
-
-		$by_day  = array();
-		$summary = array(
-			'total_games'       => count( $games_list ),
-			'deck_verified'     => 0,
-			'deck_playable'     => 0,
-			'deck_unsupported'  => 0,
-			'deck_unknown'      => 0,
-			'gamepad_supported' => 0,
-			'russian_supported' => 0,
-		);
-
-		foreach ( $games_list as $game ) {
-			$day = $game['release_date'];
-			if ( ! isset( $by_day[ $day ] ) ) {
-				$by_day[ $day ] = array();
-			}
-			$by_day[ $day ][] = $game;
-
-			if ( 'verified' === $game['steam_deck'] ) {
-				++$summary['deck_verified'];
-			} elseif ( 'playable' === $game['steam_deck'] ) {
-				++$summary['deck_playable'];
-			} elseif ( 'unsupported' === $game['steam_deck'] ) {
-				++$summary['deck_unsupported'];
-			} else {
-				++$summary['deck_unknown'];
-			}
-
-			if ( 'none' !== $game['gamepad'] ) {
-				++$summary['gamepad_supported'];
-			}
-
-			if ( 'none' !== $game['russian'] ) {
-				++$summary['russian_supported'];
-			}
-		}
-
-		ksort( $by_day );
-
-		$result = array(
-			'year'         => $year,
-			'month'        => $month,
-			'days_in_mon'  => $days_in_mon,
-			'source_mode'  => $source_mode,
-			'generated_at' => gmdate( 'c' ),
-			'cached'       => false,
-			'summary'      => $summary,
-			'days'         => (object) $by_day,
-		);
-
-		set_transient( $cache_key, $result, $cache_ttl * MINUTE_IN_SECONDS );
-
-		return $result;
 	}
 
 	/**

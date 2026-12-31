@@ -89,6 +89,13 @@ class NookSC_REST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function handle_get_month( WP_REST_Request $request ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$limited = $this->check_rate_limit();
+			if ( is_wp_error( $limited ) ) {
+				return $limited;
+			}
+		}
+
 		$year   = (int) $request->get_param( 'year' );
 		$month  = (int) $request->get_param( 'month' );
 		$source = (string) $request->get_param( 'source' );
@@ -104,15 +111,39 @@ class NookSC_REST {
 		);
 
 		if ( is_wp_error( $data ) ) {
+			$err_data = $data->get_error_data();
+			$status   = ( is_array( $err_data ) && ! empty( $err_data['status'] ) ) ? (int) $err_data['status'] : 502;
 			return new WP_Error(
 				$data->get_error_code(),
 				$data->get_error_message(),
-				array( 'status' => 502 )
+				array( 'status' => $status )
 			);
 		}
 
 		$response = new WP_REST_Response( $data, 200 );
 		$response->header( 'Cache-Control', 'public, max-age=300' );
 		return $response;
+	}
+
+	/**
+	 * Applies a lightweight per-IP rate limit (20 requests / minute) for anonymous callers.
+	 *
+	 * @return true|WP_Error
+	 */
+	private function check_rate_limit() {
+		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$key   = 'nooksc_rl_' . md5( $ip );
+		$count = (int) get_transient( $key );
+
+		if ( $count >= 20 ) {
+			return new WP_Error(
+				'nooksc_rate_limited',
+				__( 'Too many requests. Please try again in a minute.', 'steam-calendar' ),
+				array( 'status' => 429 )
+			);
+		}
+
+		set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
+		return true;
 	}
 }
