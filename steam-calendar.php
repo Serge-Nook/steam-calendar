@@ -3,7 +3,7 @@
  * Plugin Name:       Steam Calendar
  * Plugin URI:        https://nookbat.ru/
  * Description:       Steam game release calendar for WordPress with Steam Deck compatibility, gamepad support, and Russian language badges.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Горшков Сергей Владимирович
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOOKSC_VERSION', '0.1.0' );
+define( 'NOOKSC_VERSION', '0.1.1' );
 define( 'NOOKSC_FILE', __FILE__ );
 define( 'NOOKSC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NOOKSC_URL', plugin_dir_url( __FILE__ ) );

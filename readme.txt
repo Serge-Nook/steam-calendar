@@ -4,7 +4,7 @@ Tags: steam, games, calendar, steam deck, releases
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,15 @@ Features:
 4. Optional: configure cache TTL, region, and display limits under Settings -> Steam Calendar.
 
 == Changelog ==
+
+= 0.1.1 =
+* Fixed day modal styling on light themes by scoping CSS variables to modal backdrop.
+* Fixed Russian language detection for subtitle-only and audio-only games.
+* Fixed cache clearing on persistent object caches (Redis/Memcached) via versioned cache keys.
+* Fixed current-month popular mode truncating already-released games.
+* Improved chronological binary search bounds, UTC/PT month boundary padding, and page limits.
+* Added Gutenberg block title and editor script so the block appears in the inserter.
+* Added per-IP rate limiting and in-flight lock on the public REST endpoint.
 
 = 0.1.0 =
 * Initial release.
