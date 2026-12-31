@@ -71,8 +71,10 @@ class NookSC_Steam_API {
 		$max_games     = (int) $settings['max_games_per_month'];
 		$cache_ttl     = (int) $settings['cache_ttl'];
 
+		$cache_ver = (int) get_option( 'nooksc_cache_version', 1 );
 		$cache_key = sprintf(
-			'nooksc_m_%04d_%02d_%s_%s_%s_%d',
+			'nooksc_m_v%d_%04d_%02d_%s_%s_%s_%d',
+			$cache_ver,
 			$year,
 			$month,
 			$source_mode,
@@ -208,11 +210,14 @@ class NookSC_Steam_API {
 	}
 
 	/**
-	 * Clears all cached Steam calendar transients.
+	 * Clears all cached Steam calendar transients (DB and persistent object caches).
 	 *
-	 * @return int Number of deleted option rows.
+	 * @return int Number of deleted DB option rows.
 	 */
 	public function clear_cache() {
+		$next_ver = (int) get_option( 'nooksc_cache_version', 1 ) + 1;
+		update_option( 'nooksc_cache_version', $next_ver, false );
+
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$deleted = $wpdb->query(
