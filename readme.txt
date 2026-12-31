@@ -4,7 +4,7 @@ Tags: steam, games, calendar, steam deck, releases
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,10 @@ Features:
 4. Optional: configure cache TTL, region, and display limits under Settings -> Steam Calendar.
 
 == Changelog ==
+
+= 0.1.2 =
+* Split current-month candidate budget between upcoming and already-released games in All Releases mode.
+* Switched public REST rate limiter to fixed 1-minute buckets so counts do not outlive their window.
 
 = 0.1.1 =
 * Fixed day modal styling on light themes by scoping CSS variables to modal backdrop.
