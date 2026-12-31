@@ -644,11 +644,12 @@ class NookSC_Steam_API {
 			$gamepad = 'partial';
 		}
 
-		// Russian language support (ELanguage = 8).
+		// Russian language support (ELanguage = 8): interface, subtitles, or full audio.
 		$russian = 'none';
 		if ( ! empty( $item['supported_languages'] ) && is_array( $item['supported_languages'] ) ) {
 			foreach ( $item['supported_languages'] as $lang ) {
-				if ( isset( $lang['elanguage'] ) && self::LANG_RUSSIAN === (int) $lang['elanguage'] && ! empty( $lang['supported'] ) ) {
+				$has_ru = ! empty( $lang['supported'] ) || ! empty( $lang['subtitles'] ) || ! empty( $lang['full_audio'] );
+				if ( isset( $lang['elanguage'] ) && self::LANG_RUSSIAN === (int) $lang['elanguage'] && $has_ru ) {
 					$russian = ! empty( $lang['full_audio'] ) ? 'full_audio' : 'interface';
 					break;
 				}
