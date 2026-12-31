@@ -35,10 +35,29 @@ class NookSC_Shortcode {
 		add_shortcode( 'nook_steam_calendar', array( $this, 'render_shortcode' ) );
 
 		if ( function_exists( 'register_block_type' ) ) {
+			wp_register_script(
+				'nooksc-block-editor',
+				NOOKSC_URL . 'assets/js/block.js',
+				array( 'wp-blocks', 'wp-element', 'wp-block-editor' ),
+				NOOKSC_VERSION,
+				true
+			);
+			wp_localize_script(
+				'nooksc-block-editor',
+				'nookscBlock',
+				array(
+					'title' => __( 'Steam Calendar', 'steam-calendar' ),
+				)
+			);
+
 			register_block_type(
 				'steam-calendar/calendar',
 				array(
 					'api_version'     => 2,
+					'title'           => __( 'Steam Calendar', 'steam-calendar' ),
+					'category'        => 'widgets',
+					'icon'            => 'calendar-alt',
+					'editor_script'   => 'nooksc-block-editor',
 					'render_callback' => array( $this, 'render_block' ),
 					'attributes'      => array(
 						'month'     => array(
