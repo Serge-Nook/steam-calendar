@@ -288,8 +288,10 @@ class NookSC_Steam_API {
 				$appids = array_merge( $appids, $chrono );
 			}
 		} else {
+			$split_limit = ( $target_ym === $now_ym ) ? max( 100, (int) floor( $limit / 2 ) ) : $limit;
+
 			if ( $target_ym >= $now_ym ) {
-				$chrono = $this->collect_chronological_appids( $month_start, $month_end, 'comingsoon', $limit );
+				$chrono = $this->collect_chronological_appids( $month_start, $month_end, 'comingsoon', $split_limit );
 				if ( is_wp_error( $chrono ) ) {
 					return $chrono;
 				}
@@ -297,7 +299,7 @@ class NookSC_Steam_API {
 			}
 
 			if ( $target_ym <= $now_ym ) {
-				$chrono_rel = $this->collect_chronological_appids( $month_start, $month_end, 'released', $limit );
+				$chrono_rel = $this->collect_chronological_appids( $month_start, $month_end, 'released', $split_limit );
 				if ( ! is_wp_error( $chrono_rel ) ) {
 					$appids = array_merge( $appids, $chrono_rel );
 				}
