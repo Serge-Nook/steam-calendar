@@ -1,0 +1,208 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Steam Calendar 0.1.0\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Steam Calendar"
+msgstr ""
+
+msgid "Steam API returned HTTP %d."
+msgstr ""
+
+msgid "Failed to parse response from Steam API."
+msgstr ""
+
+msgid "January"
+msgstr ""
+
+msgid "February"
+msgstr ""
+
+msgid "March"
+msgstr ""
+
+msgid "April"
+msgstr ""
+
+msgid "May"
+msgstr ""
+
+msgid "June"
+msgstr ""
+
+msgid "July"
+msgstr ""
+
+msgid "August"
+msgstr ""
+
+msgid "September"
+msgstr ""
+
+msgid "October"
+msgstr ""
+
+msgid "November"
+msgstr ""
+
+msgid "December"
+msgstr ""
+
+msgid "Mon"
+msgstr ""
+
+msgid "Tue"
+msgstr ""
+
+msgid "Wed"
+msgstr ""
+
+msgid "Thu"
+msgstr ""
+
+msgid "Fri"
+msgstr ""
+
+msgid "Sat"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Previous month"
+msgstr ""
+
+msgid "Next month"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Loading Steam releases..."
+msgstr ""
+
+msgid "Could not load Steam data."
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "No releases found for this month with the selected filters."
+msgstr ""
+
+msgid "+%d more"
+msgstr ""
+
+msgid "Open on Steam"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Releases: %d"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Steam Deck"
+msgstr ""
+
+msgid "Gamepad"
+msgstr ""
+
+msgid "Russian"
+msgstr ""
+
+msgid "Steam Deck: Verified"
+msgstr ""
+
+msgid "Steam Deck: Playable"
+msgstr ""
+
+msgid "Steam Deck: Unsupported"
+msgstr ""
+
+msgid "Steam Deck: Unknown"
+msgstr ""
+
+msgid "Full controller support"
+msgstr ""
+
+msgid "Partial controller support"
+msgstr ""
+
+msgid "No controller support listed"
+msgstr ""
+
+msgid "Russian: interface, subtitles & full audio"
+msgstr ""
+
+msgid "Russian: interface / subtitles"
+msgstr ""
+
+msgid "Russian language not listed"
+msgstr ""
+
+msgid "Legend:"
+msgstr ""
+
+msgid "Please enable JavaScript to view the Steam release calendar."
+msgstr ""
+
+msgid "Permission denied."
+msgstr ""
+
+msgid "Steam API cache cleared."
+msgstr ""
+
+msgid "Insert the calendar on any page or post using the shortcode:"
+msgstr ""
+
+msgid "Release source"
+msgstr ""
+
+msgid "Popular releases (recommended)"
+msgstr ""
+
+msgid "All releases chronologically"
+msgstr ""
+
+msgid "Popular mode prioritizes anticipated and trending Steam releases; future months automatically supplement chronologically."
+msgstr ""
+
+msgid "Visible games per day cell"
+msgstr ""
+
+msgid "Additional games on the same day are accessible via the \"+N more\" modal."
+msgstr ""
+
+msgid "Max games per month"
+msgstr ""
+
+msgid "Cache lifetime (minutes)"
+msgstr ""
+
+msgid "Steam Store language"
+msgstr ""
+
+msgid "Steam Store region"
+msgstr ""
+
+msgid "Cache"
+msgstr ""
+
+msgid "Clear Steam API cache"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Steam Calendar v%1$s — Author: %2$s (%3$s)"
+msgstr ""
