@@ -248,7 +248,8 @@ class NookSC_Steam_API {
 
 		if ( 'popular' === $source_mode ) {
 			if ( $target_ym >= $now_ym && ( $target_ym - $now_ym ) <= 1 ) {
-				$pop_upcoming = $this->fetch_search_appids( 'popularcomingsoon', '', 3, 100 );
+				$upcoming_pages = ( $target_ym === $now_ym ) ? 2 : 3;
+				$pop_upcoming   = $this->fetch_search_appids( 'popularcomingsoon', '', $upcoming_pages, 100 );
 				if ( is_wp_error( $pop_upcoming ) ) {
 					return $pop_upcoming;
 				}
